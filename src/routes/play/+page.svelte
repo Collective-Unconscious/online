@@ -1,7 +1,9 @@
 <script lang="ts">
 	import Game from "$lib/components/play/Game.svelte";
+	import GameButtons from "$lib/components/play/GameButtons.svelte";
 	import Chat from "$lib/components/play/chat/Chat.svelte";
 	import Header from "$lib/components/header/Header.svelte";
+	import { game } from "$lib/states/game.svelte";
 
 	// styling
 	import "./style.scss";
@@ -15,13 +17,9 @@
 	<main>
 		<Header/>
 
-		<div id="panes">
+		<div id="panes" class:chat-hidden={game.chatHidden}>
 			<div id="game-pane">
-				<div class="game-buttons">
-					<button>a</button>
-					<button>b</button>
-					<button>c</button>
-				</div>
+				<GameButtons/>
 
 				<div class="game-window">
 					<Game/>

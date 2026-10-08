@@ -1,6 +1,7 @@
 <script lang="ts">
 	import "./filter-style.scss";
 
+	import Icon from "$lib/components/Icon.svelte";
 	import { slide } from "svelte/transition";
 	import { channels } from "$lib/types/channels";
 
@@ -39,8 +40,9 @@
 <svelte:window on:click={handleClickOutside}/>
 
 <div id="filter-channel-button">
-	<button onclick={() => toggleOpen()}>
-		<img src="assets/icon-filter.svg" height="20px" alt="Filter"/>
+	<button class="toggle" onclick={() => toggleOpen()}>
+		<Icon name="filter" size={20}/>
+		filters
 	</button>
 
 	{#if isOpen}
