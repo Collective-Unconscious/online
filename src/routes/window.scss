@@ -1,0 +1,33 @@
+@font-face {
+	font-family: "TinyUnicode";
+	src: url("/assets/TinyUnicode.ttf");
+}
+
+.window {
+	border: 16px solid transparent;
+	border-image: var(--skin-frame) 8 / 16px round;
+	border-radius: 8px;
+	background: var(--skin-bg, var(--color-dark)) 0 0 / 64px;
+	image-rendering: pixelated;
+
+	color: var(--skin-text, var(--color-text));
+	text-shadow: 2px 2px var(--skin-shadow, transparent);
+	font-family: "TinyUnicode", monospace;
+	font-size: 32px;
+	line-height: 1;
+}
+
+.face {
+	display: block;
+	border: 8px solid transparent;
+	border-image: var(--skin-frame) 8 / 8px round;
+	background: #000;
+	image-rendering: pixelated;
+
+	> img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}

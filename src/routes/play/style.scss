@@ -29,8 +29,12 @@
 	display: flex;
 	width: 100%;
 
-	border: var(--border-width) var(--color-light) solid;
+	/* issa the same box as before but the skin frame is drawn over the padding */
+	border: var(--border-width) solid transparent;
+	border-image: var(--skin-frame, linear-gradient(var(--color-light), var(--color-light))) 8 / 16px round;
 	border-radius: 8px;
+	background: var(--skin-bg, var(--color-dark)) 0 0 / 64px;
+	image-rendering: pixelated;
 }
 
 #game-pane {
@@ -38,24 +42,12 @@
 	flex-grow: 0;
 	padding: 32px 16px;
 
-	border-right: var(--border-width) var(--color-light) solid;
+	border-right: var(--border-width) solid transparent;
+	border-image: var(--skin-frame, linear-gradient(var(--color-light), var(--color-light))) 8 / 0 16px 0 0 round;
 	border-radius: 8px;
 
 	display: flex;
 	gap: 16px;
-
-	> .game-buttons {
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-
-		> button {
-			width: 32px;
-			height: 32px;
-			flex-grow: 0;
-			flex-shrink: 0;
-		}
-	}
 
 	> .game-window {
 		width: 640px;
@@ -69,10 +61,24 @@
 	}
 }
 
+/* The menu sits on top so it never makes the pane taller */
 #chat-pane {
 	flex-shrink: 1;
 	flex-grow: 1;
 	padding: 16px;
+	position: relative;
+	container: side-pane / inline-size;
+}
+
+#panes.chat-hidden {
+	> #chat-pane {
+		display: none;
+	}
+	> #game-pane {
+		flex-grow: 1;
+		border: none;
+		border-image: none;
+	}
 }
 
 #game-view {
@@ -99,12 +105,28 @@
 		user-select: none;
 		width: inherit;
 	}
+	> #canvas:fullscreen {
+		width: 100%;
+		height: 100%;
+	}
 }
 
 /* Desktop view */
 @media (min-width: 1060px) and (min-height: 600px) {
 	#site-contents > main {
 		width: 1040px;
+	}
+
+	/* With the chat gone the game goes in the middle, the buttons stay put */
+	#panes.chat-hidden > #game-pane {
+		position: relative;
+		justify-content: center;
+
+		> .game-buttons {
+			position: absolute;
+			left: 16px;
+			top: 32px;
+		}
 	}
 }
 
@@ -128,17 +150,20 @@
 		align-items: center;
 
 		border-right: none;
-		border-bottom: var(--border-width) var(--color-light) solid;
+		border-bottom: var(--border-width) solid transparent;
+		border-image-width: 0 0 16px 0;
 
 		position: relative;
-		> .game-buttons {
-			position: absolute;
-			left: 16px;
-		}
 	}
 
 	#chat-pane {
 		height: 480px;
+	}
+
+	/* Keep the space so nothing on the page moves */
+	#panes.chat-hidden > #chat-pane {
+		display: block;
+		visibility: hidden;
 	}
 }
 
@@ -156,12 +181,6 @@
 
 	#game-pane {
 		padding: 16px;
-		> .game-buttons {
-			position: unset;
-			width: 100%;
-			flex-direction: row;
-			padding: 0;
-		}
 	}
 
 	#game-view, #game-pane > .game-window {

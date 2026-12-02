@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Game from "$lib/components/play/Game.svelte";
 	import GameButtons from "$lib/components/play/GameButtons.svelte";
-	import Chat from "$lib/components/play/chat/Chat.svelte";
+	import Menu from "$lib/components/play/menu/Menu.svelte";
 	import Header from "$lib/components/header/Header.svelte";
 	import { game } from "$lib/states/game.svelte";
 
@@ -27,7 +27,7 @@
 				</div>
 			</div>
 			<div id="chat-pane">
-				<Chat/>
+				<Menu/>
 			</div>
 		</div>
 	</main>

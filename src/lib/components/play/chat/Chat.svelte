@@ -60,33 +60,40 @@
 </script>
 
 <aside>
-	<div id="chat-box">
-		<div id="chat-main">
-			{#each connection.messages as message (message.id)}
-				{#if filteredChannels.includes(message.channel)}
-					<ChatMessage {message}/>
-				{/if}
-			{/each}
-		</div>
+	<!-- Main part -->
+	<div id="chat-main">
+		{#each connection.messages as message (message.id)}
+			{#if filteredChannels.includes(message.channel)}
+				<ChatMessage {message}/>
+			{/if}
+		{/each}
+	</div>
 
-		<div id="chat-footer">
-			<div class="chat-error">{connection.error}</div>
-			<FilterChannelButton
-				bind:selectedChannels={filteredChannels}
-				onFilterChange={() => tryScroll()}
-			/>
-		</div>
+	<!-- Bottom part -->
+	<div id="chat-bottom">
+		<div id="chat-buttons">
+			<div id="chat-buttons-group">
+				<TargetChannelButton bind:selectedChannel={targetChannel}/>
+				<FilterChannelButton
+					bind:selectedChannels={filteredChannels}
+					onFilterChange={() => tryScroll()}
+				/>
+			</div>
 
-		<div id="chat-input">
 			<EmoteButton/>
-			<input
-				bind:value={inputContent}
-				onkeydown={inputKeyDown}
-				maxlength="150"
-				disabled={!user}
-				placeholder={user ? "" : "Log in to chat"}
-			/>
-			<TargetChannelButton bind:selectedChannel={targetChannel}/>
 		</div>
+
+		{#if connection.error}
+			<div class="chat-error">{connection.error}</div>
+		{/if}
+
+		<!-- TOOD: a form instead -->
+		<input
+			bind:value={inputContent}
+			onkeydown={inputKeyDown}
+			maxlength="150"
+			disabled={!user}
+			placeholder={user ? "" : "Log in to chat"}
+		/>
 	</div>
 </aside>

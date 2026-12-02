@@ -16,10 +16,12 @@ interface Player {
 	};
 }
 
-// Every .lsd starts with this (a length byte, then the name)
+// MAGIC Every .lsd starts with this (a length byte and then the name)
 const LSD_HEADER = "\x0bLcfSaveData";
 
 const CONFIG_PATH = "/home/web_user/.config/EasyRPG/Player/config.ini";
+
+type SideView = "chat" | "friends" | "profile";
 
 function saveName(slot: number) {
 	const number = String(slot).padStart(2, "0");
@@ -40,6 +42,8 @@ class Game {
 	player = $state.raw<Player>();
 	muted = $state(false);
 	chatHidden = $state(false);
+	sideView = $state<SideView>("chat");
+	#lastView: SideView = "chat";
 	#volumes = { music: 100, sound: 100 };
 
 	toggleMute() {
@@ -56,6 +60,21 @@ class Game {
 			player.api.setMusicVolume(this.#volumes.music);
 			player.api.setSoundVolume(this.#volumes.sound);
 		}
+	}
+
+	showView(view: SideView) {
+		this.sideView = view;
+		this.chatHidden = false;
+	}
+
+	// Back from the profile goes to whatever was open before
+	toggleProfile() {
+		if (this.sideView === "profile" && !this.chatHidden) {
+			this.sideView = this.#lastView;
+			return;
+		}
+		if (this.sideView !== "profile") this.#lastView = this.sideView;
+		this.showView("profile");
 	}
 
 	toggleChat() {

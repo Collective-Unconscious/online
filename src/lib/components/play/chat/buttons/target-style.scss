@@ -1,13 +1,20 @@
+#target-buttons-drawer {
+	position: absolute;
+	transform: translateY(2px);
+
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
 #target-channel-button {
-	position: relative;
-
 	button {
-		width: 80px;
-		padding: 6px 16px;
-
 		background-color: var(--color-button);
 		border: none;
 		border-radius: 160px;
+		padding: 6px 16px 6px 16px;
+
+		width: 80px;
 
 		font-family: inherit;
 		font-size: inherit;
@@ -17,15 +24,4 @@
 		background-color: var(--color-button-hover);
 		cursor: pointer;
 	}
-}
-
-#target-buttons-drawer {
-	position: absolute;
-	right: 0;
-	bottom: 100%;
-	margin-bottom: 4px;
-
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
 }

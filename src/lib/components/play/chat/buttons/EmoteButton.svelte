@@ -1,23 +1,28 @@
 <script lang="ts">
-	import Icon from "$lib/components/Icon.svelte";
 </script>
 
 <!-- TODO -->
-<button aria-label="Emotes">
-	<Icon name="emote" size={30}/>
+<button>
+	<img src="assets/icon-smile.svg" height="20px" alt="Emotes"/>
 </button>
 
 <style>
 	button {
-		display: flex;
-		padding: 0;
-
-		background: none;
+		background-color: var(--color-button);
 		border: none;
-		color: var(--color-light);
+		border-radius: 160px;
+		padding: 6px 16px 6px 16px;
+
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+
+		font-family: inherit;
+		font-size: inherit;
+		color: inherit;
 	}
 	button:hover {
-		color: var(--color-text);
+		background-color: var(--color-button-hover);
 		cursor: pointer;
 	}
 </style>

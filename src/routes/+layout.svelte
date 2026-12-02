@@ -1,10 +1,17 @@
 <script lang="ts">
 	import "./style.scss";
+	import "./window.scss";
+	import { onMount } from "svelte";
 	import { setUserContext } from "$lib/states/user";
+	import { applySkin, savedSkin } from "$lib/skin";
 
 	let { data, children } = $props();
 
 	setUserContext(data.user);
+
+	onMount(() => {
+		applySkin(savedSkin());
+	});
 </script>
 
 <svelte:head>

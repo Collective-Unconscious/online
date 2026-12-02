@@ -1,47 +1,11 @@
-#filter-channel-button {
-	position: relative;
-
-	button {
-		border: none;
-		font-family: inherit;
-		font-size: inherit;
-		color: inherit;
-		cursor: pointer;
-	}
-
-	> button.toggle {
-		display: flex;
-		align-items: center;
-		gap: 4px;
-		padding: 0;
-
-		background: none;
-		font-style: italic;
-		color: var(--color-light-dim);
-	}
-	> button.toggle:hover {
-		color: var(--color-text);
-	}
-}
-
 #filter-buttons-drawer {
 	position: absolute;
-	right: 0;
-	bottom: 100%;
-	margin-bottom: 4px;
+	transform: translateY(2px);
 
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
 
-	> button {
-		padding: 6px 16px;
-		border-radius: 160px;
-		background-color: var(--color-button);
-	}
-	> button:hover {
-		background-color: var(--color-button-hover);
-	}
 	> button.deselected {
 		background-color: var(--color-dark);
 		outline: 2px dashed var(--color-button);
@@ -49,8 +13,31 @@
 	}
 	> button.deselected:hover {
 		background-color: var(--color-button-hover-dark);
+		cursor: pointer;
 	}
-	> button.selectable {
+}
+
+#filter-channel-button {
+	button {
+		background-color: var(--color-button);
+		border: none;
+		border-radius: 160px;
+		padding: 6px 16px 6px 16px;
+
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+
+		font-family: inherit;
+		font-size: inherit;
+		color: inherit;
+	}
+	button:hover {
+		background-color: var(--color-button-hover);
+		cursor: pointer;
+	}
+	button.selectable {
+		background-color: var(--color-button);
 		cursor: not-allowed;
 	}
 }
