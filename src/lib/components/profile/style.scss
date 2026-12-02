@@ -1,0 +1,138 @@
+#profile-card {
+	--profile-accent: #FF02E6;
+	--profile-accent-alt: #00E5FF;
+
+	h1,
+	h2 {
+		margin: 0;
+		font-size: inherit;
+		font-weight: normal;
+	}
+	h2 {
+		margin-top: 20px;
+		color: var(--profile-accent);
+	}
+	.view-all {
+		display: block;
+		text-align: right;
+		color: var(--profile-accent);
+	}
+}
+
+#profile-banner {
+	position: relative;
+	height: 160px;
+	border-radius: 8px;
+	background: #0006;
+	overflow: hidden;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+#profile-stamps {
+	position: absolute;
+	inset: 0;
+}
+
+#profile-identity {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: -24px;
+	position: relative;
+}
+
+#profile-favorite-badge {
+	flex: none;
+	width: 84px;
+	height: 84px;
+}
+
+#profile-names {
+	flex: 1;
+	min-width: 0;
+	padding-top: 24px;
+
+	h1 {
+		color: var(--profile-accent);
+	}
+}
+
+#profile-guild {
+	color: var(--profile-accent-alt);
+}
+
+#profile-status {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-top: 24px;
+	color: var(--profile-accent-alt);
+
+	.dot {
+		width: 16px;
+		height: 16px;
+		border: 2px solid #1BD21B;
+		border-radius: 50%;
+	}
+}
+
+#badge-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+	margin: 12px 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		aspect-ratio: 1;
+		max-width: 80px;
+		border: 2px solid var(--profile-accent-alt);
+		border-radius: 50%;
+		overflow: hidden;
+	}
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+#screenshot-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 12px;
+	margin: 12px 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		aspect-ratio: 4 / 3;
+		border: 2px solid var(--profile-accent-alt);
+		border-radius: 4px;
+		overflow: hidden;
+	}
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+#profile-back {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	padding: 2px;
+
+	background: var(--color-dialog-shadow);
+	border: none;
+	border-radius: 4px;
+	color: var(--color-light);
+	cursor: pointer;
+}

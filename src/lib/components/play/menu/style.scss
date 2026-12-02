@@ -1,0 +1,232 @@
+#menu {
+	position: absolute;
+	inset: 16px;
+
+	display: flex;
+	flex-direction: column;
+
+	color: var(--skin-text, var(--color-text));
+	font-family: "TinyUnicode", monospace;
+	font-size: 48px;
+	line-height: 1;
+
+	button {
+		padding: 0;
+		background: none;
+		border-style: none;
+		font: inherit;
+		color: inherit;
+		cursor: pointer;
+	}
+
+	.window {
+		font-size: inherit;
+	}
+
+	.menu-body {
+		flex: 1;
+		min-height: 0;
+		padding: 4px;
+		overflow-y: auto;
+		scrollbar-width: thin;
+		scrollbar-color: var(--skin-accent, var(--color-light)) transparent;
+	}
+	.menu-body[hidden] {
+		display: none;
+	}
+
+	/* chat fills whatever room is left under the menu */
+	#chat-main {
+		flex: 1;
+		height: auto;
+		min-height: 0;
+	}
+	.chat-message,
+	.chat-error {
+		font-size: 32px;
+	}
+}
+
+#menu-top {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+#menu-avatar {
+	flex: none;
+	width: 66px;
+	height: 66px;
+	border: 2px solid color-mix(in srgb, currentColor 50%, transparent);
+
+	> img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		image-rendering: pixelated;
+	}
+}
+
+#menu-name {
+	flex: 1;
+	min-width: 0;
+	line-height: 0.6;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+
+	a {
+		color: inherit;
+		font-style: italic;
+		text-decoration: none;
+		opacity: 0.6;
+	}
+	a:hover {
+		opacity: 1;
+	}
+}
+
+#menu-icons {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+
+	svg {
+		width: 44px;
+		height: 44px;
+		stroke-width: 2;
+	}
+	button:hover {
+		color: var(--skin-accent, var(--color-light));
+	}
+}
+
+#menu-status {
+	display: flex;
+	justify-content: space-between;
+	margin: 6px 4px 12px;
+	font-size: 32px;
+	line-height: 0.6;
+	opacity: 0.5;
+}
+
+/* The active tab joins the window under it, the others sit a bit lower behind */
+#menu-tabs {
+	display: flex;
+	gap: 4px;
+	position: relative;
+	z-index: 1;
+
+	> button {
+		flex: 1;
+		min-width: 0;
+		margin-top: 6px;
+		padding-bottom: 4px;
+		line-height: 0.75;
+
+		/* thin border so the text can go over the frame's see-through edge */
+		border: 6px solid transparent;
+		border-image: var(--skin-frame) 8 / 16px round;
+		background: var(--skin-bg, var(--color-dark)) 0 0 / 64px;
+		image-rendering: pixelated;
+		filter: brightness(0.75);
+	}
+	> button[aria-selected="true"] {
+		margin-top: 0;
+		margin-bottom: -16px;
+		padding-bottom: 16px;
+		border-bottom-width: 0;
+		border-image-width: 16px 16px 0;
+		filter: none;
+	}
+}
+
+#friend-list {
+	margin: 0;
+	padding: 4px 0;
+	list-style: none;
+}
+
+.friend-card {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	line-height: 0.6;
+
+	> img {
+		flex: none;
+		width: 56px;
+		height: 56px;
+		object-fit: cover;
+		image-rendering: pixelated;
+	}
+}
+
+.friend-info {
+	flex: 1 0 auto;
+	color: var(--color-text);
+}
+
+.friend-location {
+	font-style: italic;
+	opacity: 0.6;
+}
+.friend-location.online::before {
+	content: "";
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	margin-right: 6px;
+	border-radius: 50%;
+	background: #5FC24A;
+}
+
+.friend-guild {
+	align-self: flex-end;
+	min-width: 0;
+	font-size: 32px;
+	font-style: italic;
+	font-weight: bold;
+	text-align: right;
+}
+
+.menu-empty {
+	margin: 0;
+	opacity: 0.6;
+}
+
+/* Narrow side pane (desktop next to the 2x game, phones) */
+@container side-pane (max-width: 480px) {
+	#menu {
+		padding: 0 2px;
+		font-size: 32px;
+	}
+	#menu-avatar {
+		width: 48px;
+		height: 48px;
+	}
+	#menu-icons {
+		gap: 6px;
+	}
+	#menu-icons svg {
+		width: 32px;
+		height: 32px;
+	}
+	#menu-status {
+		font-size: 16px;
+	}
+	#menu-tabs {
+		gap: 2px;
+	}
+	.friend-card > img {
+		width: 40px;
+		height: 40px;
+	}
+	.friend-guild {
+		font-size: 16px;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+}

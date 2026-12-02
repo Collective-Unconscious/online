@@ -73,8 +73,22 @@ dialog {
 			margin-bottom: 0.5em;
 		}
 
+		> div {
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+		}
+
+		label {
+			margin-top: 0.5em;
+		}
+		label:first-child {
+			margin-top: 0;
+		}
+
 		input {
 			border-radius: 5px;
+			margin-top: 2px;
 		}
 
 		small {

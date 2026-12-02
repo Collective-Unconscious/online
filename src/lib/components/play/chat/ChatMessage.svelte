@@ -3,7 +3,7 @@
 
 	let { message }: { message: Message } = $props();
 
-	const channelClass = message.channel.toLowerCase();
+	const channelClass = $derived(message.channel.toLowerCase());
 </script>
 
 <div class="chat-message {channelClass}">

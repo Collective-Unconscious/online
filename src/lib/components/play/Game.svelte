@@ -1,3 +1,16 @@
+<script module lang="ts">
+	// BUG FIX
+	// A hot reload would start a second engine on top of the running one
+	if (import.meta.hot) {
+		import.meta.hot.on("vite:beforeUpdate", ({ updates }) => {
+			for (const update of updates) {
+				const isEngineFile = update.path.includes("Game.svelte") || update.path.includes("game.svelte.ts");
+				if (isEngineFile) location.reload();
+			}
+		});
+	}
+</script>
+
 <script lang="ts">
 	// Created by Aunarky
 	// September 28 2026
@@ -6,6 +19,7 @@
 	import { beforeNavigate } from "$app/navigation";
 	import { API_BASE_MAIN } from "$app/env/public";
 	import { simd } from "wasm-feature-detect";
+	import { game } from "$lib/states/game.svelte";
 
 	const GAME = "default";
 	const WS_URL = API_BASE_MAIN.replace(/^http/, "ws").replace(/\/?$/, "/");
@@ -23,10 +37,16 @@
 		});
 	}
 
-	// For a clearer error than a failed import
+	// For a clearer error than "failed import"
 	async function findMissing(files: string[]): Promise<string[]> {
-		const found = await Promise.all(files.map((file) => fetch(file, { method: "HEAD" }).then((res) => res.ok)));
-		return files.filter((_, i) => !found[i]);
+		const missing: string[] = [];
+
+		for (const file of files) {
+			const response = await fetch(file, { method: "HEAD" });
+			if (!response.ok) missing.push(file);
+		}
+
+		return missing;
 	}
 
 	// ES6 builds export it, others put it on window
@@ -57,6 +77,7 @@
 			const player = await createEasyRpgPlayer({ game: GAME, wsUrl: WS_URL });
 			player.initApi();
 			player.api.sessionReady();
+			game.player = player;
 			status = "";
 			canvas.focus();
 		} catch (err) {
