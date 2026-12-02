@@ -118,5 +118,3 @@
 		pointer-events: none;
 	}
 </style>
-
- 
