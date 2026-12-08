@@ -5,7 +5,8 @@
 		"moduleResolution": "bundler",
 		"resolveJsonModule": true,
 		"rewriteRelativeImportExtensions": true,
-		"sourceMap": true
+		"sourceMap": true,
+		"types": ["node"]
 	},
 	"extends": "./.svelte-kit/tsconfig.json"
 }
