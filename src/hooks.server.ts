@@ -3,6 +3,9 @@ import { API_BASE_MAIN } from "$app/env/public";
 import { UserTransform, type User } from "$lib/types/user";
 import * as v from "valibot";
 
+// The session cookie's name
+const SESSION = "session";
+
 export async function handleFetch({ request, fetch }) {
 	// If it is an API request and we have a locally-available API server,
 	// rewrite the URL to use the local server
@@ -17,12 +20,17 @@ export async function handleFetch({ request, fetch }) {
 }
 
 export async function handle({ event, resolve }) {
-	// Page will not load if this fails
-	const res = await event.fetch(`${API_BASE_MAIN}/users/me`);
-	if (res.ok) {
-		const json = await res.json();
-		const user: User = v.parse(UserTransform, json);
-		event.locals.user = user;
+	// If we have a session cookie, try to load user data
+	const session = event.cookies.get(SESSION);
+	if (session && session.trim()) {
+		// Page will not load if this fails
+		const res = await event.fetch(`${API_BASE_MAIN}/users/me`);
+
+		if (res.ok) {
+			const json = await res.json();
+			const user: User = v.parse(UserTransform, json);
+			event.locals.user = user;
+		}
 	}
 
 	return await resolve(event);
