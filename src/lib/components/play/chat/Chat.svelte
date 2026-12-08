@@ -18,9 +18,7 @@
 	let filteredChannels: (typeof channels)[number][] = $state([...channels]);
 
 	onMount(() => {
-		// Guests can't chat
-		if (user) connection.connect();
-		return () => connection.close();
+		connection.connect();
 	});
 
 	// Scroll down when new messages come in

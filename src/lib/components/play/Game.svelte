@@ -12,14 +12,11 @@
 </script>
 
 <script lang="ts">
-	// Created by Aunarky
-	// September 28 2026
-
 	import { onMount } from "svelte";
 	import { beforeNavigate } from "$app/navigation";
 	import { API_BASE_MAIN } from "$app/env/public";
-	import { simd } from "wasm-feature-detect";
 	import { game } from "$lib/states/game.svelte";
+	import { createEasyRpgPlayer } from "$lib/engine";
 
 	const GAME = "default";
 	const WS_URL = API_BASE_MAIN.replace(/^http/, "ws").replace(/\/?$/, "/");
@@ -27,58 +24,19 @@
 	let canvas: HTMLCanvasElement;
 	let status = $state("Loading...");
 
-	function loadScript(src: string): Promise<void> {
-		return new Promise((resolve, reject) => {
-			const el = document.createElement("script");
-			el.src = src;
-			el.onload = () => resolve();
-			el.onerror = () => reject(new Error(`failed to load ${src}`));
-			document.head.appendChild(el);
-		});
-	}
-
-	// For a clearer error than "failed import"
-	async function findMissing(files: string[]): Promise<string[]> {
-		const missing: string[] = [];
-
-		for (const file of files) {
-			const response = await fetch(file, { method: "HEAD" });
-			if (!response.ok) missing.push(file);
-		}
-
-		return missing;
-	}
-
-	// ES6 builds export it, others put it on window
-	async function loadEngine(url: string): Promise<(opts: object) => Promise<any>> {
-		const engine = await import(/* @vite-ignore */ url);
-		if (engine.default) return engine.default;
-
-		await loadScript(url);
-		return (window as any).createEasyRpgPlayer;
-	}
-
 	// The engine grabs #canvas right away
 	onMount(async () => {
 		try {
-			// SOME browsers can't run the SIMD build
-			const engine = (await simd()) ? "/bin/ynoengine-simd" : "/bin/ynoengine";
-
-			const missing = await findMissing([`${engine}.js`, `${engine}.wasm`]);
-			if (missing.length > 0) {
-				console.error(`missing ${missing.join(" and ")}, the engine build goes in static/bin`);
-				status = `Couldn't find the game engine (${missing.join(", ")})`;
-				return;
-			}
-
-			await loadScript("/js/play.js");
-			const createEasyRpgPlayer = await loadEngine(`${engine}.js`);
-
+			// Init player
 			const player = await createEasyRpgPlayer({ game: GAME, wsUrl: WS_URL });
-			player.initApi();
+			(player as any).initApi();
 			player.api.sessionReady();
+
+			// Set vars
 			game.player = player;
 			status = "";
+
+			// Focus canvas for player
 			canvas.focus();
 		} catch (err) {
 			console.error("couldn't start the game:", err);
@@ -92,14 +50,10 @@
 		cancel();
 		location.href = to.url.href;
 	});
-
-	function onKeyDown(ev: KeyboardEvent) {
-		if (ev.key.startsWith("Arrow")) ev.preventDefault();
-	}
 </script>
 
 <div id="game-view">
-	<canvas id="canvas" tabindex="-1" bind:this={canvas} onkeydown={onKeyDown}></canvas>
+	<canvas id="canvas" tabindex="-1" bind:this={canvas}></canvas>
 	{#if status}
 		<p class="status">{status}</p>
 	{/if}

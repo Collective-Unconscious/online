@@ -1,20 +1,6 @@
-const SAVE_SLOTS = 15;
+import type { EngineModule } from "$lib/engine";
 
-// Just what we use from the engine module
-interface Player {
-	FS: {
-		analyzePath(path: string): { exists: boolean };
-		stat(path: string): { mtime: Date | number };
-		unlink(path: string): void;
-		readFile(path: string): Uint8Array;
-		writeFile(path: string, data: Uint8Array): void;
-		syncfs(populate: boolean, callback: (err?: unknown) => void): void;
-	};
-	api: {
-		setMusicVolume(volume: number): void;
-		setSoundVolume(volume: number): void;
-	};
-}
+const SAVE_SLOTS = 15;
 
 // MAGIC Every .lsd starts with this (a length byte and then the name)
 const LSD_HEADER = "\x0bLcfSaveData";
@@ -39,7 +25,7 @@ function readIniNumber(ini: string, key: string) {
 }
 
 class Game {
-	player = $state.raw<Player>();
+	player = $state.raw<EngineModule>();
 	muted = $state(false);
 	chatHidden = $state(false);
 	sideView = $state<SideView>("chat");
@@ -81,9 +67,9 @@ class Game {
 		this.chatHidden = !this.chatHidden;
 	}
 
-	#readVolumes(player: Player) {
+	#readVolumes(player: EngineModule) {
 		const volumes = { music: 100, sound: 100 };
-		if (!player.FS.analyzePath(CONFIG_PATH).exists) return volumes;
+		if (!player.FS.analyzePath(CONFIG_PATH, undefined).exists) return volumes;
 
 		const ini = new TextDecoder().decode(player.FS.readFile(CONFIG_PATH));
 		volumes.music = readIniNumber(ini, "MusicVolume");
@@ -97,8 +83,8 @@ class Game {
 
 		for (let slot = 1; slot <= SAVE_SLOTS; slot++) {
 			const path = savePath(slot);
-			if (fs?.analyzePath(path).exists) {
-				slots.push(new Date(fs.stat(path).mtime));
+			if (fs?.analyzePath(path, undefined).exists) {
+				slots.push(new Date(fs.stat(path, undefined).mtime));
 			} else {
 				slots.push(null);
 			}
